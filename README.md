@@ -106,7 +106,6 @@ Whether auditing enterprise networks (Active Directory, Windows/Linux), developi
 
 - 🎓 **B.Sc. in Software Engineering** — University of Valladolid (UVa) *(Final Year)*
   - Core Focus: Software Architecture, Clean Code, Network Fundamentals, and Distributed Systems.
-- 📚 **eJPTv2 / Ethical Hacking Preparation** — Rigorous, hands-on penetration testing methodologies.
 
 ---
 
@@ -126,7 +125,6 @@ I am actively seeking **Internship / Junior opportunities** in **Cloud Security 
 
 - 💼 **LinkedIn:** [Juan Merino Garrido](https://www.linkedin.com/in/juan-merino-garrido-14415a185)
 - 📧 **Email:** [mergarju05@gmail.com](mailto:mergarju05@gmail.com)
-- 📂 **GitHub:** [@juaanmgg](https://github.com/juaanmgg)
 
 <div align="center">
 
