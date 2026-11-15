@@ -7,7 +7,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-@juaanmgg-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/juaanmgg)
 
 **4th Year Software Engineering Student** | **University of Valladolid (UVa)**  
-Focusing on **Red Teaming (Active Directory)** • **Cloud Security & DevSecOps** • **Autonomous Defensive Systems**
+Focusing on **Cibersecurity** • **Cloud Security & DevSecOps** • **Autonomous Defensive Systems**
 
 </div>
 
