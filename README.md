@@ -29,7 +29,7 @@ Whether auditing enterprise networks (Active Directory, Windows/Linux), developi
 
 ## 🏆 Featured Projects
 
-### 1. ☁️ [Multi-Cloud Lightweight CSPM](https://github.com/juaanmgg/Multi-Cloud-Lightweight-CSPM)
+### 1. ☁️ [Multi-Cloud Lightweight CSPM](https://github.com/juaanmgg/cspm-ligero-aws)
 **DevSecOps • Cloud Security • AWS • Azure • Python CLI • Docker**  
 *An automated Cloud Security Posture Management (CSPM) CLI tool designed to audit, detect, and report critical infrastructure misconfigurations across AWS and Azure environments.*
 
