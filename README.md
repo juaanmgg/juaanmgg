@@ -22,42 +22,53 @@ Whether auditing enterprise networks (Active Directory, Windows/Linux), developi
 ### 🛡️ Core Competencies:
 - **Cloud Security & DevSecOps:** Cloud Security Posture Management (CSPM), multi-cloud misconfiguration auditing (AWS/Azure), CI/CD security quality gates, and least-privilege containerization.
 - **Offensive Security & Active Directory:** Kerberos enumeration & abuse (AS-REP Roasting, DCSync, Pass-the-Hash), post-exploitation, Linux/Windows privilege escalation (SUID, Sudo bypasses, Token Impersonation), and protocol analysis (SMB, RPC).
-- **Defensive Engineering & Blue Team:** Hexagonal Clean Architecture (Ports & Adapters), strict type safety (Pydantic v2, Mypy), resilient I/O (SQLite WAL, HTTPX TLS), and automated IPS/SOAR pipelines with dynamic firewall mitigations.
-- **AppSec & AI Defense:** Mitigating **Indirect Prompt Injection** in LLMs via evidence sanitization, token budgeting, and local heuristic circuit-breakers.
+- **Defensive Engineering & Blue Team:** Log analysis, threat classification, IP whitelisting, SQLite-backed threat tracking, and firewall response with simulation-by-default and automatic TTL rollback.
+- **AppSec:** Local detection of exposed secrets, Supabase service-role keys, and database tables missing Row Level Security, with actionable remediation guidance.
 
 ---
 
 ## 🏆 Featured Projects
 
-### 1. ☁️ [Multi-Cloud Lightweight CSPM](https://github.com/juaanmgg/cspm-ligero-aws)
+### 1. 🔐 [SupaSafe](https://github.com/juaanmgg/supasafe)
+**AppSec • Local Security Scanner • Supabase • Node.js 22+ • SARIF**
+
+*A local security scanner for apps built with AI coding tools that detects exposed API keys and secrets, Supabase service-role keys, and migration tables without Row Level Security.*
+
+* **Easy to run:** Scan a project with `npx supasafe` without installing or running the target app.
+* **Actionable findings:** Reports include explanations, step-by-step remediation, and ready-to-paste fix prompts.
+* **CI-friendly output:** Supports text, JSON, and SARIF, with exit codes that make critical/high findings usable as a CI quality gate.
+
+---
+
+### 2. ☁️ [Multi-Cloud Lightweight CSPM](https://github.com/juaanmgg/cspm-ligero-aws)
 **DevSecOps • Cloud Security • AWS • Azure • Python CLI • Docker**  
-*An automated Cloud Security Posture Management (CSPM) CLI tool designed to audit, detect, and report critical infrastructure misconfigurations across AWS and Azure environments.*
+*A Python CLI that audits AWS and Azure for common cloud security misconfigurations and produces reports for continuous infrastructure reviews.*
 
 * **Multi-Cloud Auditing Engine:**
   - **AWS:** Detects IAM users without Multi-Factor Authentication (MFA), Security Groups with SSH (port 22) exposed to `0.0.0.0/0`, and S3 buckets with disabled Public Access Blocks.
   - **Azure:** Identifies storage accounts and Blob containers with public anonymous access enabled.
-* **DevSecOps Ready:** Features `--fail-on-severity` exit codes (`0`, `1`, `2`) for native pipeline breaking in CI/CD, `--dry-run` credential validation, and multi-format exports (PDF, CSV, JSON).
-* **Quality & Packaging:** Containerized with Docker, scheduled automated scans via GitHub Actions, and unit test coverage enforced at **>=85%** with `pytest`, `mypy`, and `ruff`.
+* **DevSecOps Ready:** Supports `--fail-on-severity` for CI/CD quality gates, `--dry-run` credential validation, and CSV, JSON, and PDF reports.
+* **Quality & Packaging:** Containerized with Docker, scheduled scans via GitHub Actions, and a test coverage threshold of **85%** with `pytest`.
 
 ---
 
-### 2. 🛡️ [AI SOC Log Analyzer](https://github.com/juaanmgg/AI-SOC-Log-Analyzer)
-**Blue Team / SOAR • Clean Architecture • Python 3.10+ • Pydantic v2 • Groq • Docker Hardening**  
-*An enterprise-grade, autonomous IPS/SOAR engine that ingests authentication logs, classifies threats with LLM intelligence, and executes dynamic firewall mitigations with TTL rollback. Validated in production as an Azure Honeypot.*
+### 3. 🛡️ [AI SOC Log Analyzer](https://github.com/juaanmgg/AI-SOC-log-analyzer)
+**Blue Team • Python 3.10+ • Groq • SQLite • Windows/Linux**
 
-* **Hexagonal Architecture (Ports & Adapters):** Decoupled domain models using **Pydantic v2**, generator-based log streaming (`LogTailer`), and interchangeable firewall strategies (`ufw` on Linux, `netsh` on Windows).
-* **AppSec & AI Resilience:** Mitigates **Indirect Prompt Injection** through log sanitization, token budgeting, and XML delimiter fencing. Features a **Local Heuristic Circuit Breaker** that seamlessly takes over threat mitigation if the LLM provider experiences network outages or HTTP 429 rate limits.
-* **Resilient Concurrency & I/O:** Multi-threaded pipeline backed by **SQLite in WAL mode**, connection-pooled HTTPS GeoIP lookups with exponential backoff (`tenacity`), and thread-safe TTL caching.
-* **DevSecOps Quality Gate:** Containerized with drop-all Linux capabilities (`--cap-drop=ALL --cap-add=NET_ADMIN`). Automated CI/CD pipeline enforcing zero CVEs (`pip-audit`), strict Mypy typing, Ruff linting, and **>83% test coverage across 41 tests**.
+*A log analyzer that groups suspicious activity by IP, uses Groq to classify threats, and can apply firewall blocks with automatic rollback after a configurable TTL.*
+
+* **Log and threat workflow:** Handles syslog, SSH, Apache, and Nginx logs; validates results against a configurable IP/CIDR whitelist.
+* **Controlled response:** Runs in simulation mode by default. Firewall changes require the explicit `--auto-block` flag; supports `ufw` on Linux and `netsh` on Windows.
+* **Persistence and rollback:** Stores threat state in SQLite and removes firewall blocks when their TTL expires.
 
 ---
 
-### 3. 📓 [TryHackMe Writeups & Pentesting Notes](https://github.com/juaanmgg/cybersecurity-notes)
+### 4. 📓 [TryHackMe Writeups & Cybersecurity Notes](https://github.com/juaanmgg/cybersecurity-notes)
 **Penetration Testing • Active Directory • Privilege Escalation • eJPTv2 Methodologies**  
-*Structured, comprehensive documentation of practical machine compromises demonstrating professional penetration testing methodologies.*
+*An active collection of 16 TryHackMe machine writeups and cybersecurity notes, documenting practical methodology with an eJPTv2 focus.*
 
-* **Focus Areas:** Active Directory attack paths (AS-REP Roasting, DCSync, Pass-the-Hash), Windows Token Impersonation (`PrintSpoofer`, `GodPotato`), and Linux privilege escalation.
-* **Methodology:** Detailed walkthroughs focusing not just on obtaining a root shell, but explaining the architectural flaw and source code misconfigurations that enabled the vulnerability.
+* **Focus Areas:** Linux, Windows, and Active Directory enumeration, initial access, and privilege escalation.
+* **Balanced Perspective:** Writeups explain the underlying vulnerability and include a Blue Team section on detection and hardening.
 
 ---
 
@@ -82,6 +93,7 @@ Whether auditing enterprise networks (Active Directory, Windows/Linux), developi
 
 ### Software Engineering & DevSecOps
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)
 ![Pydantic](https://img.shields.io/badge/Pydantic-v2_Models-E92063?style=for-the-badge&logo=pydantic&logoColor=white)
 ![Pytest](https://img.shields.io/badge/Pytest->80%25_Coverage-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI/CD_Gate-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
@@ -96,8 +108,9 @@ Whether auditing enterprise networks (Active Directory, Windows/Linux), developi
 
 | **Domain** | **Initiative** | **Technical Details** |
 |:---|:---|:---|
+| 🔐 **Application Security** | SupaSafe | Local scanner for exposed secrets, Supabase admin keys, and missing Row Level Security, with SARIF output and remediation prompts. |
 | ☁️ **Cloud Security (CSPM)** | Production CLI Tool | Multi-cloud posture auditor for AWS/Azure with CI/CD breaking thresholds and PDF/JSON reporting. |
-| 🛡️ **Autonomous SecOps (SOAR)** | Production Deployment | Engineered an enterprise AI SOC IPS pipeline with Hexagonal Architecture, prompt injection mitigation, and automated firewall rollbacks. |
+| 🛡️ **Blue Team & SecOps** | AI SOC Log Analyzer | Sequential log-analysis pipeline with Groq threat classification, SQLite tracking, and opt-in firewall blocks with TTL rollback. |
 | 🏢 **Active Directory Auditing** | Practical Compromise Labs | Deepening research into Kerberos delegation attacks, bloodhound analysis, and privilege escalation mechanics. |
 
 ---
