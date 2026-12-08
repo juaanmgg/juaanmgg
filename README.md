@@ -35,37 +35,38 @@ Whether auditing enterprise networks (Active Directory, Windows/Linux), developi
 *A local security scanner for apps built with AI coding tools that detects exposed API keys and secrets, Supabase service-role keys, and migration tables without Row Level Security.*
 
 * **Easy to run:** Scan a project with `npx supasafe` without installing or running the target app.
-* **Actionable findings:** Reports include explanations, step-by-step remediation, and ready-to-paste fix prompts.
-* **CI-friendly output:** Supports text, JSON, and SARIF, with exit codes that make critical/high findings usable as a CI quality gate.
+* **Actionable RLS coverage:** Flags tables referenced by Supabase types but missing from migrations, and provides a read-only SQL check for RLS status and policies.
+* **Remediation and CI:** Findings include explanations, step-by-step remediation, and ready-to-paste fix prompts; text, JSON, and SARIF output supports CI quality gates.
 
 ---
 
-### 2. ☁️ [Multi-Cloud Lightweight CSPM](https://github.com/juaanmgg/cspm-ligero-aws)
-**DevSecOps • Cloud Security • AWS • Azure • Python CLI • Docker**  
-*A Python CLI that audits AWS and Azure for common cloud security misconfigurations and produces reports for continuous infrastructure reviews.*
+### 2. ☁️ [CloudTriage — Multi-Cloud Lightweight CSPM](https://github.com/juaanmgg/cloudtriage)
+**DevSecOps • Cloud Security • AWS • Azure • Python 3.11+ • Docker**
+
+*A multi-cloud posture auditor for AWS and Azure, with reports and CI-friendly failure thresholds for continuous infrastructure reviews.*
 
 * **Multi-Cloud Auditing Engine:**
-  - **AWS:** Detects IAM users without Multi-Factor Authentication (MFA), Security Groups with SSH (port 22) exposed to `0.0.0.0/0`, and S3 buckets with disabled Public Access Blocks.
-  - **Azure:** Identifies storage accounts and Blob containers with public anonymous access enabled.
-* **DevSecOps Ready:** Supports `--fail-on-severity` for CI/CD quality gates, `--dry-run` credential validation, and CSV, JSON, and PDF reports.
-* **Quality & Packaging:** Containerized with Docker, scheduled scans via GitHub Actions, and a test coverage threshold of **85%** with `pytest`.
+  - **AWS:** Checks root and console-user MFA, public SSH/RDP exposure, effective S3 public access controls, and multi-region CloudTrail management-event logging.
+  - **Azure:** Detects storage accounts and Blob containers that allow anonymous public access.
+* **DevSecOps Ready:** Produces CSV, JSON, and PDF reports, with severity and audit-error thresholds for CI/CD.
+* **Packaging:** Containerized with Docker and supports scheduled infrastructure scans.
 
 ---
 
-### 3. 🛡️ [AI SOC Log Analyzer](https://github.com/juaanmgg/AI-SOC-log-analyzer)
-**Blue Team • Python 3.10+ • Groq • SQLite • Windows/Linux**
+### 3. 🛡️ [HawkSift](https://github.com/juaanmgg/hawksift)
+**Blue Team • Python 3.10+ • Groq / Local LLMs • SQLite • Windows/Linux**
 
-*A log analyzer that groups suspicious activity by IP, uses Groq to classify threats, and can apply firewall blocks with automatic rollback after a configurable TTL.*
+*A SOC log analyzer that groups suspicious activity by IP and classifies threats with Groq, local OpenAI-compatible LLMs, or a no-LLM heuristic engine.*
 
-* **Log and threat workflow:** Handles syslog, SSH, Apache, and Nginx logs; validates results against a configurable IP/CIDR whitelist.
+* **Log and threat workflow:** Handles syslog, SSH, Apache, and Nginx logs, including 403/404 events; validates IPv4/IPv6 results against a configurable IP/CIDR whitelist.
 * **Controlled response:** Runs in simulation mode by default. Firewall changes require the explicit `--auto-block` flag; supports `ufw` on Linux and `netsh` on Windows.
-* **Persistence and rollback:** Stores threat state in SQLite and removes firewall blocks when their TTL expires.
+* **Persistence and rollback:** Stores threat state in SQLite and automatically removes firewall blocks when their TTL expires.
 
 ---
 
 ### 4. 📓 [TryHackMe Writeups & Cybersecurity Notes](https://github.com/juaanmgg/cybersecurity-notes)
 **Penetration Testing • Active Directory • Privilege Escalation • eJPTv2 Methodologies**  
-*An active collection of 16 TryHackMe machine writeups and cybersecurity notes, documenting practical methodology with an eJPTv2 focus.*
+*An active collection of 14 TryHackMe machine writeups documenting practical methodology with an eJPTv2 focus.*
 
 * **Focus Areas:** Linux, Windows, and Active Directory enumeration, initial access, and privilege escalation.
 * **Balanced Perspective:** Writeups explain the underlying vulnerability and include a Blue Team section on detection and hardening.
@@ -108,9 +109,9 @@ Whether auditing enterprise networks (Active Directory, Windows/Linux), developi
 
 | **Domain** | **Initiative** | **Technical Details** |
 |:---|:---|:---|
-| 🔐 **Application Security** | SupaSafe | Local scanner for exposed secrets, Supabase admin keys, and missing Row Level Security, with SARIF output and remediation prompts. |
-| ☁️ **Cloud Security (CSPM)** | Production CLI Tool | Multi-cloud posture auditor for AWS/Azure with CI/CD breaking thresholds and PDF/JSON reporting. |
-| 🛡️ **Blue Team & SecOps** | AI SOC Log Analyzer | Sequential log-analysis pipeline with Groq threat classification, SQLite tracking, and opt-in firewall blocks with TTL rollback. |
+| 🔐 **Application Security** | SupaSafe | Local scanner for exposed secrets and Supabase admin keys; flags RLS coverage gaps and provides a read-only SQL check, SARIF output, and remediation prompts. |
+| ☁️ **Cloud Security (CSPM)** | CloudTriage | AWS/Azure posture auditor covering IAM, network exposure, S3, CloudTrail, and public Azure storage, with CI thresholds and PDF/JSON reporting. |
+| 🛡️ **Blue Team & SecOps** | HawkSift | Sequential log-analysis pipeline with Groq, local LLM, or heuristic classification, SQLite tracking, and opt-in firewall blocks with TTL rollback. |
 | 🏢 **Active Directory Auditing** | Practical Compromise Labs | Deepening research into Kerberos delegation attacks, bloodhound analysis, and privilege escalation mechanics. |
 
 ---
