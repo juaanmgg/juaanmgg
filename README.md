@@ -40,7 +40,7 @@ Whether auditing enterprise networks (Active Directory, Windows/Linux), developi
 
 ---
 
-### 2. ☁️ [CloudTriage — Multi-Cloud Lightweight CSPM](https://github.com/juaanmgg/cloudtriage)
+### 2. ☁️ [CloudTriage](https://github.com/juaanmgg/cloudtriage)
 **DevSecOps • Cloud Security • AWS • Azure • Python 3.11+ • Docker**
 
 *A multi-cloud posture auditor for AWS and Azure, with reports and CI-friendly failure thresholds for continuous infrastructure reviews.*
