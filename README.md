@@ -7,7 +7,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-@juaanmgg-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/juaanmgg)
 
 **4th Year Software Engineering Student** | **University of Valladolid (UVa)**  
-Focusing on **Cibersecurity** • **Cloud Security & DevSecOps** • **Autonomous Defensive Systems**
+Focusing on **Cybersecurity** • **Cloud Security & DevSecOps** • **Defensive Security Engineering**
 
 </div>
 
@@ -15,15 +15,16 @@ Focusing on **Cibersecurity** • **Cloud Security & DevSecOps** • **Autonomou
 
 ## 🎯 About Me
 
-I am a Software Engineering student bridging the gap between **Software Architecture**, **Cloud Security / DevSecOps**, and **Offensive Security (Red Team)**. My software engineering foundation gives me a decisive operational edge: **I know how systems, APIs, and cloud infrastructures are architected, allowing me to understand precisely how they break — and how to engineer resilient defenses.**
+I am a Software Engineering student focused on the intersection of **software engineering**, **cybersecurity**, and **cloud infrastructure**. Building security tools helps me understand how applications and systems work in practice—and how to make them more resilient.
 
-Whether auditing enterprise networks (Active Directory, Windows/Linux), developing production-grade security tooling, or finding infrastructure misconfigurations across AWS and Azure, I prioritize code quality, root-cause analysis, and security by design.
+My projects span cloud posture reviews, application security, defensive log analysis, and hands-on penetration-testing writeups. I value clear findings, root-cause analysis, safe defaults, and practical remediation.
 
 ### 🛡️ Core Competencies:
-- **Cloud Security & DevSecOps:** Cloud Security Posture Management (CSPM), multi-cloud misconfiguration auditing (AWS/Azure), CI/CD security quality gates, and least-privilege containerization.
-- **Offensive Security & Active Directory:** Kerberos enumeration & abuse (AS-REP Roasting, DCSync, Pass-the-Hash), post-exploitation, Linux/Windows privilege escalation (SUID, Sudo bypasses, Token Impersonation), and protocol analysis (SMB, RPC).
-- **Defensive Engineering & Blue Team:** Log analysis, threat classification, IP whitelisting, SQLite-backed threat tracking, and firewall response with simulation-by-default and automatic TTL rollback.
-- **AppSec:** Local detection of exposed secrets, Supabase service-role keys, and database tables missing Row Level Security, with actionable remediation guidance.
+- **Cloud Security & DevSecOps:** AWS and Azure posture checks, CI-friendly reporting, security quality gates, and least-privilege read-only audits.
+- **Offensive Security & Active Directory:** Linux/Windows enumeration and privilege escalation, Kerberos techniques, and practical vulnerability analysis documented in TryHackMe writeups.
+- **Defensive Engineering & Blue Team:** Log analysis, heuristic and LLM-assisted threat classification, IP whitelisting, SQLite-backed tracking, and opt-in firewall responses with TTL rollback.
+- **Application Security:** Local detection of exposed secrets, Supabase service-role keys, and missing Row Level Security coverage, with actionable remediation guidance.
+- **Applied AI Agents:** Coursework with LangChain and LangGraph, including tool use, stateful workflows, and a deep-research pipeline.
 
 ---
 
@@ -32,44 +33,49 @@ Whether auditing enterprise networks (Active Directory, Windows/Linux), developi
 ### 1. 🔐 [SupaSafe](https://github.com/juaanmgg/supasafe)
 **AppSec • Local Security Scanner • Supabase • Node.js 22+ • SARIF**
 
-*A local security scanner for apps built with AI coding tools that detects exposed API keys and secrets, Supabase service-role keys, and migration tables without Row Level Security.*
+*A local, deterministic scanner for AI-built applications that checks for exposed API keys and secrets, Supabase service-role keys, and database tables missing Row Level Security in migrations.*
 
-* **Easy to run:** Scan a project with `npx supasafe` without installing or running the target app.
-* **Actionable RLS coverage:** Flags tables referenced by Supabase types but missing from migrations, and provides a read-only SQL check for RLS status and policies.
-* **Remediation and CI:** Findings include explanations, step-by-step remediation, and ready-to-paste fix prompts; text, JSON, and SARIF output supports CI quality gates.
+* **Easy to run:** Scan a project with `npx supasafe`; the target app is never installed or run.
+* **Actionable findings:** Includes explanations, remediation steps, fix prompts, and a read-only SQL query to check database RLS policies.
+* **CI-ready and private:** Supports text, JSON, and SARIF output; scans locally without network requests and masks secrets in its output.
 
 ---
 
 ### 2. ☁️ [CloudTriage](https://github.com/juaanmgg/cloudtriage)
 **DevSecOps • Cloud Security • AWS • Azure • Python 3.11+ • Docker**
 
-*A multi-cloud posture auditor for AWS and Azure, with reports and CI-friendly failure thresholds for continuous infrastructure reviews.*
+*A read-only AWS and Azure security auditor that prioritizes high-impact cloud misconfigurations and creates actionable reports.*
 
-* **Multi-Cloud Auditing Engine:**
-  - **AWS:** Checks root and console-user MFA, public SSH/RDP exposure, effective S3 public access controls, and multi-region CloudTrail management-event logging.
-  - **Azure:** Detects storage accounts and Blob containers that allow anonymous public access.
-* **DevSecOps Ready:** Produces CSV, JSON, and PDF reports, with severity and audit-error thresholds for CI/CD.
-* **Packaging:** Containerized with Docker and supports scheduled infrastructure scans.
+* **AWS:** Checks MFA and access keys, internet-exposed SSH/RDP/database ports, S3 public-access controls, and CloudTrail management-event logging.
+* **Azure:** Checks public storage access and network security groups exposing SSH or RDP.
+* **DevSecOps ready:** Produces HTML, CSV, JSON, and PDF reports, with severity thresholds and exit codes for CI pipelines.
 
 ---
 
 ### 3. 🛡️ [HawkSift](https://github.com/juaanmgg/hawksift)
-**Blue Team • Python 3.10+ • Groq / Local LLMs • SQLite • Windows/Linux**
+**Blue Team • Python 3.10+ • SQLite • Windows/Linux**
 
-*A SOC log analyzer that groups suspicious activity by IP and classifies threats with Groq, local OpenAI-compatible LLMs, or a no-LLM heuristic engine.*
+*A SOC log analyzer that groups suspicious activity by IP and classifies threats with a local heuristic engine or an optional LLM.*
 
-* **Log and threat workflow:** Handles syslog, SSH, Apache, and Nginx logs, including 403/404 events; validates IPv4/IPv6 results against a configurable IP/CIDR whitelist.
-* **Controlled response:** Runs in simulation mode by default. Firewall changes require the explicit `--auto-block` flag; supports `ufw` on Linux and `netsh` on Windows.
+* **Log and threat workflow:** Analyzes syslog, SSH, Apache, and Nginx logs; correlates slow brute-force attempts and distributed campaigns; supports IPv4/IPv6 whitelists.
+* **Controlled response:** Starts in simulation mode. Firewall changes require the explicit `--auto-block` flag; supports `ufw` on Linux and `netsh` on Windows.
 * **Persistence and rollback:** Stores threat state in SQLite and automatically removes firewall blocks when their TTL expires.
 
 ---
 
 ### 4. 📓 [TryHackMe Writeups & Cybersecurity Notes](https://github.com/juaanmgg/cybersecurity-notes)
 **Penetration Testing • Active Directory • Privilege Escalation • eJPTv2 Methodologies**  
-*An active collection of 14 TryHackMe machine writeups documenting practical methodology with an eJPTv2 focus.*
+*A growing collection of TryHackMe machine writeups documenting practical methodology with an eJPTv2 focus.*
 
-* **Focus Areas:** Linux, Windows, and Active Directory enumeration, initial access, and privilege escalation.
-* **Balanced Perspective:** Writeups explain the underlying vulnerability and include a Blue Team section on detection and hardening.
+* **Focus areas:** Linux, Windows, and Active Directory enumeration, initial access, and privilege escalation.
+* **Balanced perspective:** Writeups explain the underlying vulnerability and include a Blue Team section on detection and hardening.
+
+---
+
+### 5. 🤖 [AI Agents & Deep Research Course](https://github.com/juaanmgg/centroai-deepresearch-deep-research-from-scratch)
+**Coursework • UVa / CentroAI • LangChain • LangGraph • Jupyter**
+
+*Course notebooks covering agent fundamentals and a deep-research workflow, from scoping a question through research to report generation.*
 
 ---
 
@@ -101,6 +107,11 @@ Whether auditing enterprise networks (Active Directory, Windows/Linux), developi
 ![SQLite](https://img.shields.io/badge/SQLite-WAL_Mode-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 ![Ruff](https://img.shields.io/badge/Ruff-Fast_Linter-D7FF64?style=for-the-badge&logo=ruff&logoColor=black)
 
+### AI Agents & Research
+![LangChain](https://img.shields.io/badge/LangChain-Agents-1C3C3C?style=for-the-badge)
+![LangGraph](https://img.shields.io/badge/LangGraph-Stateful_Workflows-1C3C3C?style=for-the-badge)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
+
 </div>
 
 ---
@@ -109,10 +120,10 @@ Whether auditing enterprise networks (Active Directory, Windows/Linux), developi
 
 | **Domain** | **Initiative** | **Technical Details** |
 |:---|:---|:---|
-| 🔐 **Application Security** | SupaSafe | Local scanner for exposed secrets and Supabase admin keys; flags RLS coverage gaps and provides a read-only SQL check, SARIF output, and remediation prompts. |
-| ☁️ **Cloud Security (CSPM)** | CloudTriage | AWS/Azure posture auditor covering IAM, network exposure, S3, CloudTrail, and public Azure storage, with CI thresholds and PDF/JSON reporting. |
-| 🛡️ **Blue Team & SecOps** | HawkSift | Sequential log-analysis pipeline with Groq, local LLM, or heuristic classification, SQLite tracking, and opt-in firewall blocks with TTL rollback. |
-| 🏢 **Active Directory Auditing** | Practical Compromise Labs | Deepening research into Kerberos delegation attacks, bloodhound analysis, and privilege escalation mechanics. |
+| 🔐 **Application Security** | SupaSafe | Local rule-based scanner for exposed secrets, Supabase admin keys, and migration RLS gaps, with masked, actionable findings and SARIF output. |
+| ☁️ **Cloud Security (CSPM)** | CloudTriage | Read-only AWS/Azure posture checks for identity, network exposure, S3, CloudTrail, and public storage, with CI thresholds and multi-format reports. |
+| 🛡️ **Blue Team & SecOps** | HawkSift | Log-analysis pipeline with heuristic or optional LLM classification, SQLite tracking, and opt-in firewall responses with TTL rollback. |
+| 🤖 **AI Agents** | Course notebooks | Exploring LangChain/LangGraph agents, tool use, stateful workflows, and deep-research report generation. |
 
 ---
 
@@ -127,7 +138,7 @@ Whether auditing enterprise networks (Active Directory, Windows/Linux), developi
 
 > *"The most lethal penetration tester is one who understands how software is engineered; the most effective defensive architect is one who knows exactly how systems are compromised."*
 
-* 🛠️ **Build to Understand:** Developing production-grade tools provides deeper insight into security flaws than merely running third-party scanners.
+* 🛠️ **Build to Understand:** Developing security tools provides deeper insight into security flaws than merely running third-party scanners.
 * 📝 **Root-Cause Documentation:** A vulnerability report is incomplete without demonstrating the underlying logic flaw or architecture misconfiguration.
 * 🔐 **Security by Design:** Security should not be an afterthought; it must be enforced through typed contracts, container restrictions, and automated quality gates.
 
