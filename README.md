@@ -72,13 +72,6 @@ My projects span cloud posture reviews, application security, defensive log anal
 
 ---
 
-### 5. 🤖 [AI Agents & Deep Research Course](https://github.com/juaanmgg/centroai-deepresearch-deep-research-from-scratch)
-**Coursework • UVa / CentroAI • LangChain • LangGraph • Jupyter**
-
-*Course notebooks covering agent fundamentals and a deep-research workflow, from scoping a question through research to report generation.*
-
----
-
 ## 💻 Technical Arsenal
 
 <div align="center">
